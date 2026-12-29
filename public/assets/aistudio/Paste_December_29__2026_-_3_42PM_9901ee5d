@@ -1,0 +1,1395 @@
+# FUTUREFUSION MARKETING
+## EV Products, Charging Infrastructure & E-Commerce Platform
+
+**Project Documentation – Version 1.0**
+
+**Project Type:** Web Application Development  
+**Applications:** Customer Website and Admin Website  
+**Target Market:** India  
+**Business:** EV Product Sales, EV Charging Station Installation, Franchise/Partnership Enquiries and EV Infrastructure Solutions.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+FutureFusion Marketing is a web-based EV business platform designed to sell electric vehicle charging products and provide EV charging station installation and partnership opportunities.
+
+The system consists of two independent web applications:
+
+1. Customer Website – Public-facing marketing and e-commerce website.
+2. Admin Website – Centralized business management and operations dashboard.
+
+The platform will allow customers to browse EV products, compare specifications, add products to their shopping cart, make online payments or choose Cash on Delivery (COD), place orders and track deliveries.
+
+Additionally, individuals, property owners, companies, commercial establishments and investors can submit enquiries to establish EV charging stations on their own or rented properties.
+
+The admin team will manage product listings, pricing, inventory, customer orders, payments, shipping, delivery, charging station enquiries, lead verification and customer communication.
+
+# 2. PROJECT OBJECTIVES
+
+The main objectives are:
+
+- Develop a professional EV marketing website.
+- Sell EV charging products and accessories online.
+- Display EV charging stations and related equipment.
+- Provide an online shopping experience similar to Flipkart.
+- Allow customers to place and track orders.
+- Support online payments and Cash on Delivery.
+- Collect EV charging station installation enquiries.
+- Collect property and location information from interested customers.
+- Allow the admin team to verify enquiries and contact customers.
+- Manage products, stock, orders and delivery.
+- Generate sales and enquiry reports.
+- Provide a centralized platform for FutureFusion Marketing.
+
+# 3. APPLICATION STRUCTURE
+
+The project contains two web applications connected to one centralized backend and database.
+
+## Application 1: Customer Website
+
+URL example: www.futurefusionmarketing.com
+
+Purpose:
+- Marketing and brand presentation.
+- Product browsing and shopping.
+- Customer registration and login.
+- Online ordering.
+- Payment processing.
+- Order tracking.
+- EV charging station enquiry submission.
+
+## Application 2: Admin Website
+
+URL example: admin.futurefusionmarketing.com
+
+Purpose:
+- Dashboard and business analytics.
+- Product management.
+- Category management.
+- Inventory management.
+- Order management.
+- Payment verification.
+- Delivery management.
+- EV station enquiry management.
+- Customer management.
+- Marketing content management.
+- Reports and settings.
+
+# 4. CUSTOMER WEBSITE – COMPLETE MODULES
+
+## 4.1 Home Page
+
+The homepage should have a professional EV industry-oriented design.
+
+Sections:
+
+1. Header and navigation.
+2. Company logo.
+3. Search bar.
+4. Login / Register.
+5. Shopping cart.
+6. Hero banner with EV charging solutions.
+7. Featured products.
+8. EV charging stations.
+9. AC chargers.
+10. DC fast chargers.
+11. EV accessories.
+12. Commercial charging solutions.
+13. EV station installation opportunities.
+14. Why Choose Us?
+15. Business partnership opportunities.
+16. Customer testimonials.
+17. Frequently Asked Questions.
+18. Contact information.
+19. Footer with policies and social media.
+
+Main navigation:
+
+- Home
+- Products
+- EV Chargers
+- Accessories
+- EV Station Solutions
+- Install an EV Station
+- About Us
+- Contact Us
+- My Account
+- Cart
+
+## 4.2 Product Categories
+
+The admin should be able to create unlimited product categories and subcategories.
+
+Suggested initial categories:
+
+### A. EV Charging Stations
+
+- AC Charging Stations
+- DC Fast Charging Stations
+- Portable EV Chargers
+- Home EV Chargers
+- Commercial EV Chargers
+- Public EV Charging Stations
+
+### B. AC Chargers
+
+- 3.3 kW AC Chargers
+- 7 kW AC Chargers
+- 11 kW AC Chargers
+- 14 kW AC Chargers
+- 22 kW AC Chargers
+
+### C. DC Chargers
+
+- 15 kW DC Chargers
+- 30 kW DC Chargers
+- 60 kW DC Chargers
+- 120 kW DC Chargers
+- 240 kW DC Chargers
+- 360 kW DC Chargers
+
+### D. EV Charging Accessories
+
+- Charging Cables
+- Charging Connectors
+- Charging Plugs
+- Charging Sockets
+- Adapters
+- Connector Holders
+- Electrical Components
+- High Voltage Connectors
+
+### E. Installation Equipment
+
+- Distribution Panels
+- Protection Devices
+- Electrical Cables
+- Mounting Equipment
+- Charging Station Accessories
+
+Note: These are suggested catalogue categories, not a commitment that every listed product is currently available for sale.
+
+## 4.3 Product Listing Page
+
+Customers can browse all available products.
+
+Features:
+
+- Product image.
+- Product name.
+- Brand.
+- Model number.
+- Product price.
+- Discount price.
+- Availability.
+- Short description.
+- Ratings and reviews.
+- Add to Cart.
+- Buy Now.
+- View Details.
+
+Filtering options:
+
+- Category.
+- Subcategory.
+- Brand.
+- Price range.
+- Charger capacity.
+- AC / DC.
+- Availability.
+- Popularity.
+- New arrivals.
+
+Sorting options:
+
+- Price: Low to High.
+- Price: High to Low.
+- Newest First.
+- Best Selling.
+- Most Popular.
+
+## 4.4 Product Details Page
+
+Every product should have an individual details page.
+
+Information:
+
+- Multiple product images.
+- Product title.
+- Brand.
+- Model number.
+- Product description.
+- Technical specifications.
+- Charger capacity.
+- Connector type.
+- Input voltage.
+- Output voltage.
+- Output power.
+- Compatibility information.
+- Installation requirements.
+- Warranty details.
+- Package contents.
+- Price.
+- GST information.
+- Stock availability.
+- Delivery estimate.
+
+Customer actions:
+
+- Select quantity.
+- Add to Cart.
+- Buy Now.
+- Add to Wishlist.
+- Share Product.
+- Submit Product Enquiry.
+- View Related Products.
+
+Technical specifications must be entered and verified by the product supplier/admin.
+
+## 4.5 Customer Registration and Login
+
+Registration fields:
+
+- Full Name.
+- Mobile Number.
+- Email Address.
+- Password.
+- Confirm Password.
+
+Login options:
+
+- Email and Password.
+- Mobile Number and OTP (optional).
+- Forgot Password.
+
+Customer profile:
+
+- Personal Information.
+- Saved Addresses.
+- My Orders.
+- Payment History.
+- Wishlist.
+- Change Password.
+- Logout.
+
+## 4.6 Shopping Cart
+
+Customers can add multiple products to the shopping cart.
+
+Features:
+
+- Product image.
+- Product name.
+- Unit price.
+- Quantity.
+- Subtotal.
+- Remove Product.
+- Update Quantity.
+- Stock Availability.
+- Cart Total.
+
+The system should automatically calculate:
+
+- Product Total.
+- Discounts.
+- Applicable Taxes.
+- Shipping Charges.
+- Final Payable Amount.
+
+## 4.7 Checkout Process
+
+Checkout steps:
+
+1. Customer login.
+2. Select delivery address.
+3. Add a new delivery address if required.
+4. Review products.
+5. Verify quantities.
+6. Calculate shipping charges.
+7. Apply coupon (if available).
+8. Select payment method.
+9. Confirm order.
+10. Generate order number.
+
+Delivery address fields:
+
+- Customer Name.
+- Mobile Number.
+- Address.
+- Street.
+- Village / City.
+- District.
+- State.
+- PIN Code.
+- Landmark.
+
+## 4.8 Payment Gateway
+
+Payment options:
+
+1. UPI.
+2. Google Pay through supported payment gateway.
+3. PhonePe through supported payment gateway.
+4. Debit Card.
+5. Credit Card.
+6. Net Banking.
+7. Cash on Delivery.
+
+Recommended payment gateway options:
+
+- Razorpay.
+- Cashfree.
+- PayU.
+
+Payment functionality:
+
+- Payment initiation.
+- Payment verification.
+- Payment success.
+- Payment failure.
+- Payment pending.
+- Transaction ID.
+- Refund processing.
+- Payment receipt.
+
+Important: The backend must verify payment status using the gateway's server-side verification and webhook mechanism. Never trust only the success response from the browser.
+
+COD orders should be marked as payment pending until delivery and collection are completed.
+
+## 4.9 Order Confirmation
+
+After successful order placement:
+
+- Generate unique order ID.
+- Save order details.
+- Save payment information.
+- Reduce or reserve available inventory.
+- Display confirmation page.
+- Send confirmation email.
+- Send SMS/WhatsApp notification where configured.
+- Notify admin about the new order.
+
+Example:
+
+Order ID: FFM-2026-00001
+
+Order Status: Confirmed
+
+Payment Status: Paid
+
+## 4.10 My Orders
+
+Customers can see all their previous and current orders.
+
+Order information:
+
+- Order ID.
+- Order Date.
+- Product Details.
+- Quantity.
+- Total Amount.
+- Payment Method.
+- Payment Status.
+- Delivery Address.
+- Order Status.
+
+Order status:
+
+1. Order Placed.
+2. Order Confirmed.
+3. Processing.
+4. Packed.
+5. Shipped.
+6. Out for Delivery.
+7. Delivered.
+8. Cancelled.
+9. Return Requested.
+10. Refunded.
+
+## 4.11 Order Tracking
+
+Customers can track orders from their account.
+
+Tracking information:
+
+- Order placed date.
+- Confirmation date.
+- Processing date.
+- Dispatch date.
+- Shipment tracking number.
+- Courier partner.
+- Expected delivery date.
+- Delivery completion.
+
+If a shipping aggregator is integrated, tracking updates can be synchronized automatically.
+
+Otherwise, the admin can manually update tracking details.
+
+## 4.12 Reviews and Ratings
+
+Customers who purchase products can:
+
+- Give a rating.
+- Write a review.
+- Upload product images.
+- View other customer reviews.
+
+Admin can moderate inappropriate reviews.
+
+## 4.13 Customer Support
+
+- Contact Us.
+- Customer Enquiry.
+- Product Enquiry.
+- Order Support.
+- Return and Refund Requests.
+- WhatsApp Contact.
+- Email Support.
+
+# 5. EV CHARGING STATION ENQUIRY MODULE
+
+This is one of the most important business modules.
+
+The objective is to collect potential customers and property owners interested in establishing EV charging stations.
+
+The platform should support individuals, companies, investors, commercial property owners and rental property owners.
+
+## 5.1 EV Station Marketing Landing Page
+
+Create a dedicated page:
+
+"Start Your Own EV Charging Station with FutureFusion Marketing"
+
+Sections:
+
+- Introduction to EV charging business.
+- Benefits of installing EV chargers.
+- Home and commercial charging solutions.
+- Property owner partnership.
+- Rental property partnership.
+- AC and DC charging options.
+- Installation process.
+- Estimated investment information.
+- Frequently Asked Questions.
+- Submit Enquiry button.
+
+## 5.2 Enquiry Form – Personal Information
+
+Fields:
+
+- Full Name.
+- Mobile Number.
+- Alternate Mobile Number.
+- Email Address.
+- Applicant Type.
+
+Applicant Type:
+
+- Individual.
+- Company.
+- Partnership Firm.
+- Property Owner.
+- Investor.
+- Commercial Establishment.
+
+For company applications:
+
+- Company Name.
+- Business Registration Details (if applicable).
+- Contact Person.
+- Designation.
+
+## 5.3 Property Information
+
+Fields:
+
+- Property Ownership Type.
+  - Own Property.
+  - Rental Property.
+  - Leased Property.
+  - Company-Owned Property.
+
+- Property Type.
+  - Commercial Land.
+  - Residential Property.
+  - Highway Property.
+  - Petrol Pump.
+  - Shopping Complex.
+  - Hotel / Restaurant.
+  - Parking Area.
+  - Industrial Property.
+  - Other.
+
+- Total Land Area.
+- Available Area for Installation.
+- Area Measurement Unit.
+  - Square Feet.
+  - Square Metres.
+  - Acres.
+
+- Property Address.
+- Street.
+- Village / Town / City.
+- District.
+- State.
+- PIN Code.
+- Google Maps Location (optional).
+
+## 5.4 EV Charging Station Requirements
+
+Fields:
+
+- Type of Charging Station Required.
+  - AC Charger.
+  - DC Fast Charger.
+  - Both AC and DC.
+
+- Intended Usage.
+  - Public Charging.
+  - Commercial Charging.
+  - Private Charging.
+  - Fleet Charging.
+  - Highway Charging.
+
+- Number of Charging Units Required.
+- Preferred Charger Capacity.
+- Number of Parking Slots.
+- Available Electrical Connection.
+- Available Power Capacity (if known).
+- Three-Phase Connection Available? (Yes / No / Unknown).
+- Expected Installation Date.
+- Estimated Budget.
+- Additional Requirements.
+
+## 5.5 Document Upload
+
+The enquiry form may support:
+
+- Property Photographs.
+- Site Images.
+- Location Documents.
+- Ownership / Lease Proof.
+- Site Layout.
+
+Aadhaar or other identity documents should not be compulsory at the initial enquiry stage. If legally and operationally necessary, collect identity information only at a later verification stage, with explicit consent, secure storage, restricted admin access and an appropriate retention policy. Do not use Aadhaar as a general-purpose identity upload field.
+
+Supported upload types:
+
+- JPG.
+- JPEG.
+- PNG.
+- PDF.
+
+The system should validate file type, file size and upload security.
+
+## 5.6 Estimated Investment Calculator
+
+Customers can enter:
+
+- Number of charging units.
+- Charger type.
+- Charger capacity.
+- Available property area.
+- Installation location.
+- Electrical infrastructure availability.
+
+The system can display an indicative estimate.
+
+Estimate components:
+
+1. EV charger equipment cost.
+2. Electrical infrastructure cost.
+3. Installation charges.
+4. Civil work.
+5. Wiring and cabling.
+6. Protection equipment.
+7. Transportation.
+8. Applicable taxes.
+
+Final estimates must be reviewed by the FutureFusion Marketing team after site feasibility and electrical assessment.
+
+The system should clearly mention:
+
+"Displayed investment is indicative and subject to site inspection, equipment selection, electrical requirements and final commercial approval."
+
+## 5.7 Submit Enquiry
+
+After submitting:
+
+- Generate unique enquiry ID.
+- Save all form details.
+- Save uploaded files securely.
+- Send confirmation to customer.
+- Notify admin.
+- Set enquiry status to New.
+
+Example:
+
+Enquiry ID: FFM-EV-00001
+
+Status: New Enquiry
+
+Message:
+
+"Thank you for your interest in FutureFusion Marketing EV Charging Solutions. Our team will review your enquiry and contact you."
+
+# 6. ADMIN WEBSITE – COMPLETE MODULES
+
+The admin website is the central management system for all business operations.
+
+## 6.1 Admin Login
+
+- Username / Email.
+- Password.
+- Forgot Password.
+- Secure Authentication.
+- Role-Based Access Control.
+
+Admin roles:
+
+1. Super Admin.
+2. Product Manager.
+3. Inventory Manager.
+4. Order Manager.
+5. Enquiry Manager.
+6. Sales Executive.
+7. Accounts Manager.
+8. Delivery Manager.
+
+Each role should have configurable permissions.
+
+## 6.2 Admin Dashboard
+
+Dashboard summary cards:
+
+- Total Products.
+- Active Products.
+- Total Categories.
+- Total Customers.
+- Total Orders.
+- Pending Orders.
+- Processing Orders.
+- Delivered Orders.
+- Cancelled Orders.
+- Total Sales.
+- Pending Payments.
+- Low Stock Products.
+- Total EV Enquiries.
+- New Enquiries.
+- Follow-up Enquiries.
+- Approved Enquiries.
+
+Dashboard charts:
+
+- Daily Sales.
+- Monthly Sales.
+- Yearly Sales.
+- Order Statistics.
+- Category-wise Sales.
+- Product-wise Sales.
+- Payment Statistics.
+- Enquiry Conversion.
+
+## 6.3 Product Management
+
+Admin can:
+
+- Add Products.
+- Edit Products.
+- Delete Products.
+- Activate / Deactivate Products.
+- Upload Product Images.
+- Add Product Videos.
+- Add Specifications.
+- Set Selling Price.
+- Set MRP.
+- Set Discount.
+- Set GST Rate.
+- Set SKU.
+- Set Barcode.
+- Set Warranty.
+- Assign Categories.
+- Set Stock Quantity.
+- Mark Featured Products.
+
+Product status:
+
+- Draft.
+- Active.
+- Inactive.
+- Out of Stock.
+
+## 6.4 Category Management
+
+Admin can:
+
+- Add Categories.
+- Edit Categories.
+- Delete Categories.
+- Add Subcategories.
+- Upload Category Images.
+- Set Display Order.
+- Activate / Deactivate Categories.
+
+## 6.5 Inventory Management
+
+The inventory module must maintain complete stock records.
+
+Features:
+
+- Opening Stock.
+- Stock In.
+- Stock Out.
+- Available Stock.
+- Reserved Stock.
+- Damaged Stock.
+- Returned Stock.
+- Minimum Stock Level.
+- Low Stock Alerts.
+- Stock Adjustment.
+- Purchase Entries.
+- Supplier Details.
+- Stock History.
+
+Example:
+
+Product: 7 kW AC Charger
+
+Opening Stock: 50
+
+Purchased: 20
+
+Sold: 10
+
+Available Stock: 60
+
+The system must prevent customers from purchasing more units than available stock.
+
+All stock changes should be recorded in an inventory transaction history.
+
+## 6.6 Order Management
+
+Admin can view all customer orders.
+
+Order listing columns:
+
+- Order ID.
+- Customer Name.
+- Mobile Number.
+- Order Date.
+- Product Details.
+- Total Amount.
+- Payment Method.
+- Payment Status.
+- Delivery Status.
+- Order Status.
+
+Admin actions:
+
+- View Order.
+- Confirm Order.
+- Reject / Cancel Order.
+- Start Processing.
+- Mark as Packed.
+- Assign Courier.
+- Add Tracking Number.
+- Mark as Shipped.
+- Mark as Delivered.
+- Process Refund.
+- Print Invoice.
+- Download Order Details.
+
+## 6.7 Delivery Management
+
+Admin can manage product delivery.
+
+Features:
+
+- Delivery Address.
+- Courier Partner.
+- Shipment ID.
+- Tracking Number.
+- Shipping Charges.
+- Dispatch Date.
+- Expected Delivery Date.
+- Delivery Status.
+- Proof of Delivery, where supported.
+
+Possible courier integrations:
+
+- Shiprocket.
+- Other supported logistics providers.
+
+If no courier API is integrated, admin can update delivery information manually.
+
+## 6.8 Payment Management
+
+Admin can see:
+
+- Paid Orders.
+- Unpaid Orders.
+- COD Orders.
+- Failed Payments.
+- Pending Payments.
+- Refunds.
+- Transaction IDs.
+- Payment Gateway Details.
+
+Admin should not be allowed to arbitrarily change a gateway-verified payment to Paid without a proper reconciliation and audit process.
+
+## 6.9 EV Station Enquiry Management
+
+All submitted enquiries should appear in the admin dashboard.
+
+Listing fields:
+
+- Enquiry ID.
+- Customer Name.
+- Phone Number.
+- Email.
+- Applicant Type.
+- Property Type.
+- State.
+- District.
+- Land Area.
+- Required Charging Units.
+- Charger Type.
+- Enquiry Date.
+- Assigned Staff.
+- Status.
+
+Admin actions:
+
+- View Full Enquiry.
+- View Uploaded Documents.
+- View Property Images.
+- Verify Information.
+- Call Customer.
+- Assign Sales Executive.
+- Add Internal Notes.
+- Schedule Follow-up.
+- Update Status.
+- Add Estimated Cost.
+- Send Response.
+- Approve / Reject Enquiry.
+- Export Enquiry Details.
+
+## 6.10 Enquiry Status Management
+
+Suggested statuses:
+
+1. New.
+2. Contact Pending.
+3. Contacted.
+4. Information Required.
+5. Documents Pending.
+6. Under Verification.
+7. Site Inspection Scheduled.
+8. Site Inspection Completed.
+9. Feasibility Approved.
+10. Quotation Prepared.
+11. Quotation Sent.
+12. Negotiation.
+13. Approved.
+14. Converted to Project.
+15. Rejected.
+16. Closed.
+
+Every status update should include date, staff member and remarks.
+
+## 6.11 Customer Communication
+
+Admin can:
+
+- Call Customers.
+- Send Email.
+- Send SMS.
+- Send WhatsApp Messages.
+- Send Order Confirmation.
+- Send Delivery Updates.
+- Send Enquiry Acknowledgement.
+- Send Quotation.
+- Send Follow-up Messages.
+
+WhatsApp Business API integration can be added separately.
+
+## 6.12 Reports and Analytics
+
+Reports:
+
+- Daily Sales Report.
+- Monthly Sales Report.
+- Yearly Sales Report.
+- Product Sales Report.
+- Category Sales Report.
+- Inventory Report.
+- Low Stock Report.
+- Order Report.
+- Payment Report.
+- Refund Report.
+- Customer Report.
+- EV Enquiry Report.
+- Enquiry Conversion Report.
+- Sales Executive Performance Report.
+
+Export formats:
+
+- PDF.
+- Excel.
+- CSV.
+
+## 6.13 Content Management System
+
+Admin should manage website content without editing source code.
+
+Features:
+
+- Homepage Banners.
+- Promotional Banners.
+- About Us.
+- Company Information.
+- Product Highlights.
+- FAQs.
+- Testimonials.
+- Blogs.
+- Contact Details.
+- Footer Information.
+- SEO Titles.
+- SEO Descriptions.
+- Privacy Policy.
+- Terms and Conditions.
+- Shipping Policy.
+- Cancellation and Refund Policy.
+
+# 7. COMPLETE BUSINESS WORKFLOW
+
+## Workflow A – Product Purchase
+
+1. Customer opens FutureFusion Marketing website.
+2. Customer browses EV products.
+3. Customer selects a product.
+4. Customer checks technical specifications.
+5. Customer adds product to cart.
+6. Customer proceeds to checkout.
+7. Customer enters delivery address.
+8. Customer selects payment method.
+9. Customer completes payment or selects COD.
+10. System generates order ID.
+11. Admin receives new order notification.
+12. Admin verifies order and stock.
+13. Admin confirms the order.
+14. Product is packed.
+15. Admin creates shipment.
+16. Tracking information is updated.
+17. Customer tracks the order.
+18. Product is delivered.
+19. Order is marked Delivered.
+20. Invoice and delivery confirmation are available.
+
+## Workflow B – EV Charging Station Enquiry
+
+1. Customer opens the EV Station Solutions page.
+2. Customer reads the business information.
+3. Customer selects Apply for EV Station.
+4. Customer enters personal information.
+5. Customer selects own or rental property.
+6. Customer enters property details.
+7. Customer enters land area.
+8. Customer enters required charger capacity.
+9. Customer selects number of charging units.
+10. Customer uploads relevant site documents and photographs.
+11. Customer submits enquiry.
+12. System generates enquiry ID.
+13. Admin receives notification.
+14. Admin reviews the information.
+15. Admin verifies documents and location.
+16. Admin contacts customer.
+17. Admin schedules site inspection if required.
+18. Technical team evaluates electrical feasibility.
+19. Admin prepares an estimated quotation.
+20. Quotation is shared with customer.
+21. Customer accepts or rejects the proposal.
+22. Approved enquiry is converted into an installation project.
+
+# 8. DATABASE DESIGN
+
+Recommended database: MongoDB.
+
+Main collections:
+
+| Collection | Purpose |
+|---|---|
+| users | Customer accounts |
+| admins | Admin accounts and permissions |
+| roles | Admin roles |
+| categories | Product categories |
+| products | Product catalogue |
+| product_images | Product images |
+| inventory | Current stock information |
+| inventory_transactions | Stock movement history |
+| carts | Shopping cart |
+| orders | Customer orders |
+| order_items | Products within orders |
+| payments | Payment transactions |
+| addresses | Customer addresses |
+| shipments | Delivery information |
+| reviews | Product reviews |
+| wishlists | Saved products |
+| enquiries | EV station enquiries |
+| enquiry_documents | Uploaded enquiry documents |
+| enquiry_followups | Customer communication history |
+| quotations | EV installation estimates |
+| coupons | Promotional discounts |
+| notifications | Customer/admin notifications |
+| suppliers | Product suppliers |
+| purchase_orders | Supplier purchase records |
+| site_visits | EV property inspections |
+| installation_projects | Approved installation projects |
+| website_contents | CMS data |
+| audit_logs | Important admin activity |
+
+Important relationships:
+
+- One customer can have multiple orders.
+- One order can contain multiple order items.
+- One product belongs to a category.
+- One product has inventory records.
+- One enquiry can have multiple documents.
+- One enquiry can have multiple follow-ups.
+- One enquiry can have multiple quotations.
+- One approved enquiry can become an installation project.
+
+All financial amounts should be stored using an appropriate precise decimal representation, with currency set to INR.
+
+# 9. TECHNOLOGY STACK
+
+Recommended technology:
+
+## Frontend
+
+- React.js.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Axios.
+- React Hook Form.
+- Zod validation.
+
+## Backend
+
+- Node.js.
+- Express.js.
+- TypeScript.
+- REST API.
+- JWT Authentication.
+- Role-Based Access Control.
+
+## Database
+
+- MongoDB.
+- Mongoose.
+
+## Payment
+
+- Razorpay / Cashfree / PayU.
+
+## File Storage
+
+- Cloudinary for product images.
+- AWS S3 or equivalent private object storage for sensitive enquiry documents.
+
+## Notifications
+
+- Email integration.
+- SMS gateway.
+- WhatsApp Business API (optional).
+
+## Shipping
+
+- Shiprocket API or another compatible courier API.
+
+## Hosting
+
+- Frontend: Hostinger / Vercel / suitable VPS.
+- Backend: Hostinger VPS / AWS / DigitalOcean.
+- Database: MongoDB Atlas.
+- SSL Certificate: HTTPS.
+- Domain: FutureFusion Marketing domain.
+
+# 10. SYSTEM ARCHITECTURE
+
+Customer Website and Admin Website will connect to the same backend.
+
+Customer Website:
+- Product browsing.
+- Cart.
+- Checkout.
+- Payment.
+- Orders.
+- Enquiries.
+
+Admin Website:
+- Products.
+- Inventory.
+- Orders.
+- Delivery.
+- Enquiries.
+- Reports.
+
+Backend API:
+- Authentication.
+- Business logic.
+- Payment verification.
+- Order processing.
+- Inventory processing.
+- Enquiry processing.
+- Notifications.
+
+Database:
+- Customer data.
+- Products.
+- Orders.
+- Payments.
+- Inventory.
+- Enquiries.
+- Reports.
+
+External Services:
+- Payment Gateway.
+- Email/SMS.
+- WhatsApp.
+- Shipping Provider.
+- Cloud Storage.
+
+# 11. SECURITY REQUIREMENTS
+
+- Secure password hashing.
+- JWT-based authentication.
+- Role-based access.
+- API authorization.
+- Input validation.
+- File upload validation.
+- Rate limiting.
+- Secure payment verification.
+- Webhook signature verification.
+- HTTPS.
+- Database backup.
+- Audit logs.
+- Admin session management.
+- Protection against SQL/NoSQL injection.
+- Protection against XSS and CSRF where applicable.
+- Restricted access to customer documents.
+- Encryption of sensitive information.
+- Defined document retention and deletion policies.
+
+# 12. ADDITIONAL FEATURES – FUTURE ENHANCEMENTS
+
+The following features can be introduced in later phases.
+
+1. Multi-vendor product marketplace.
+2. Dealer and distributor login.
+3. Supplier portal.
+4. Multiple warehouse management.
+5. Product comparison.
+6. Advanced GST invoicing.
+7. Multi-language support – Tamil and English.
+8. Mobile application.
+9. EV station location map.
+10. Live charger availability.
+11. EV charging station booking.
+12. Charger installation project tracking.
+13. AMC and maintenance management.
+14. Warranty claim management.
+15. Customer loyalty points.
+16. Subscription and maintenance plans.
+17. Advanced CRM.
+18. Franchise and partnership management.
+19. Sales commission management.
+
+Live charger availability, charging sessions and remote charger control would require separate compatible charger hardware and a charging management/OCPP integration. These features are not automatically included in the basic product e-commerce system.
+
+# 13. IMPORTANT BUSINESS RULES
+
+1. Only active products should appear on the customer website.
+2. Products should not be purchasable when stock is insufficient.
+3. Order prices must be saved as a snapshot when the order is placed.
+4. Stock should be reserved safely during checkout and deducted according to the order confirmation policy.
+5. Failed payments must not create paid orders.
+6. COD orders must have a separate payment status.
+7. Every order must have a unique order number.
+8. Every enquiry must have a unique enquiry number.
+9. Admin activities must be logged.
+10. Customers must be able to view only their own orders and enquiries.
+11. Sensitive enquiry documents must be accessible only to authorized personnel.
+12. Quotation amounts must be subject to technical verification.
+13. Cancelled orders must trigger appropriate inventory restoration.
+14. Refunds must be reconciled with the payment gateway.
+15. Product delivery and EV station installation are two separate operational workflows.
+
+# 14. TESTING REQUIREMENTS
+
+The following must be tested before launch:
+
+- Customer registration.
+- Customer login.
+- Password reset.
+- Product creation.
+- Product image upload.
+- Category management.
+- Product search.
+- Product filtering.
+- Add to Cart.
+- Quantity updates.
+- Checkout.
+- Online payment.
+- Payment failure.
+- COD order.
+- Order confirmation.
+- Inventory deduction.
+- Concurrent stock purchases.
+- Invoice generation.
+- Delivery tracking.
+- Order cancellation.
+- Refund processing.
+- EV enquiry submission.
+- Document upload security.
+- Admin enquiry verification.
+- Follow-up management.
+- Quotation creation.
+- Role-based permissions.
+- Reports.
+- Mobile responsiveness.
+- Website performance.
+- Backup and recovery.
+
+# 15. PROJECT DELIVERABLES
+
+The completed project should include:
+
+1. Customer Website.
+2. Admin Website.
+3. Backend REST API.
+4. MongoDB Database.
+5. Customer Authentication.
+6. Admin Authentication.
+7. Product Management.
+8. Category Management.
+9. Inventory Management.
+10. Shopping Cart.
+11. Checkout System.
+12. Payment Gateway Integration.
+13. COD Support.
+14. Order Management.
+15. Delivery Tracking.
+16. Invoice Generation.
+17. EV Station Enquiry Form.
+18. Document Upload.
+19. Enquiry Management.
+20. Quotation Management.
+21. Customer Communication.
+22. Sales Reports.
+23. Inventory Reports.
+24. SEO and CMS.
+25. Deployment Configuration.
+26. Source Code.
+27. Technical Documentation.
+28. Admin User Guide.
+
+# 16. DEVELOPMENT PHASES
+
+Phase 1 – Planning and UI/UX Design
+- Finalize website structure.
+- Design customer website.
+- Design admin dashboard.
+- Finalize database structure.
+
+Phase 2 – Customer Website
+- Homepage.
+- Product catalogue.
+- Product details.
+- Registration and login.
+- Shopping cart.
+- Checkout.
+
+Phase 3 – Backend Development
+- Authentication APIs.
+- Product APIs.
+- Category APIs.
+- Cart APIs.
+- Order APIs.
+- Payment APIs.
+
+Phase 4 – Admin Website
+- Dashboard.
+- Product management.
+- Inventory management.
+- Order management.
+- Customer management.
+
+Phase 5 – EV Station Enquiry System
+- Landing page.
+- Enquiry form.
+- Document upload.
+- Enquiry dashboard.
+- Verification.
+- Follow-up.
+- Quotation.
+
+Phase 6 – Payment and Delivery
+- Payment gateway.
+- COD.
+- Invoice.
+- Courier integration.
+- Tracking.
+
+Phase 7 – Testing
+- Functional testing.
+- Security testing.
+- Performance testing.
+- Mobile responsiveness.
+- User acceptance testing.
+
+Phase 8 – Deployment
+- Domain configuration.
+- Hosting setup.
+- Database setup.
+- SSL.
+- Production deployment.
+- Admin training.
+- Final handover.
+
+# 17. ACCEPTANCE CRITERIA
+
+The project will be considered ready for delivery when:
+
+- Customers can register and log in.
+- Products are displayed correctly.
+- Customers can purchase products.
+- Online payments are verified.
+- COD orders work correctly.
+- Admin can manage all products and stock.
+- Admin can confirm and process orders.
+- Customers can track orders.
+- Customers can submit EV station enquiries.
+- Admin can review all enquiry information.
+- Admin can contact customers and update enquiry statuses.
+- Admin can generate quotations.
+- Reports display correct business information.
+- Both applications work on desktop, tablet and mobile devices.
+- Security and backup procedures are implemented.
+
+# 18. PROJECT CONCLUSION
+
+FutureFusion Marketing will operate as a unified EV business and marketing platform.
+
+The customer website will function as an online EV product store and EV charging station business enquiry portal.
+
+The admin website will manage the complete business operation, including product catalogue, inventory, customer orders, payment, delivery, EV station enquiries, site verification, quotations and reporting.
+
+The platform will provide a scalable foundation for FutureFusion Marketing to expand into EV products, charging infrastructure, installation services and future EV business partnerships.
+
+**Project Name: FUTUREFUSION MARKETING**
+
+**Tagline: Powering the Future of Electric Mobility.**
