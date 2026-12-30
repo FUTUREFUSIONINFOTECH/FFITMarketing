@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -18,51 +18,93 @@ import { EnquiryDocument, EvStationEnquiry } from '../../types';
 import { formatINR } from '../../utils/format';
 import { MediaImage } from '../MediaImage';
 
+type ChargerConfig = {
+  id: string;
+  capacity: string;
+  units: number;
+};
+
 const CAPACITY_PRICES: Record<string, { label: string; unitCost: number; isDc: boolean }> = {
+  '3.3 kW AC': { label: '3.3 kW AC Charger', unitCost: 28000, isDc: false },
   '7.4 kW AC': { label: '7.4 kW AC Wallbox', unitCost: 36900, isDc: false },
+  '11 kW AC': { label: '11 kW AC Charger', unitCost: 48000, isDc: false },
   '22 kW AC': { label: '22 kW 3-Phase AC Charger', unitCost: 64500, isDc: false },
   '30 kW DC': { label: '30 kW Compact DC Fast Charger', unitCost: 575000, isDc: true },
   '60 kW DC': { label: '60 kW Dual-Gun CCS2 DC Tower', unitCost: 985000, isDc: true },
   '120 kW DC': { label: '120 kW Highway Ultra-Fast DC', unitCost: 1840000, isDc: true },
+  '150 kW DC': { label: '150 kW DC Fast Charger', unitCost: 2250000, isDc: true },
+  '180 kW DC': { label: '180 kW DC Fast Charger', unitCost: 2650000, isDc: true },
+  '240 kW DC': { label: '240 kW High-Power DC Charger', unitCost: 3400000, isDc: true },
+};
+
+const createChargerRow = (capacity = '60 kW DC', units = 1): ChargerConfig => ({
+  id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+  capacity,
+  units,
+});
+
+const getChargerSummary = (rows: ChargerConfig[]) =>
+  rows
+    .filter((row) => row.units > 0)
+    .map((row) => `${row.capacity} × ${row.units}`)
+    .join(' + ');
+
+const getTotalUnits = (rows: ChargerConfig[]) =>
+  rows.reduce((total, row) => total + Math.max(0, Number(row.units) || 0), 0);
+
+const getTotalPower = (rows: ChargerConfig[]) =>
+  rows.reduce((total, row) => {
+    const kw = Number(row.capacity.match(/(\d+(?:\.\d+)?)/)?.[1] || 0);
+    return total + kw * Math.max(0, Number(row.units) || 0);
+  }, 0);
+
+const getChargerType = (rows: ChargerConfig[]): EvStationEnquiry['chargerTypeRequired'] => {
+  const hasAc = rows.some((row) => !CAPACITY_PRICES[row.capacity]?.isDc && row.units > 0);
+  const hasDc = rows.some((row) => CAPACITY_PRICES[row.capacity]?.isDc && row.units > 0);
+  if (hasAc && hasDc) return 'Both AC and DC';
+  return hasDc ? 'DC Fast Charger' : 'AC Charger';
 };
 
 export const EvStationsPage: React.FC = () => {
   const { submitEvEnquiry, notify, setPortal, setAdminView } = useStore();
 
-  // Interactive Investment Calculator State
-  const [calcCapacity, setCalcCapacity] = useState<string>('60 kW DC');
-  const [calcUnits, setCalcUnits] = useState<number>(2);
+  // Multi-product investment calculator state
+  const [calcRows, setCalcRows] = useState<ChargerConfig[]>([
+    createChargerRow('60 kW DC', 2),
+  ]);
   const [calcAreaSqft, setCalcAreaSqft] = useState<number>(2500);
   const [calcLocation, setCalcLocation] = useState<'Highway' | 'Metro / Urban' | 'Tier-2 / Town'>(
     'Highway'
   );
   const [calcHasTransformer, setCalcHasTransformer] = useState<'Yes' | 'No'>('Yes');
 
-  const estimate = useMemo(() => {
-    const spec = CAPACITY_PRICES[calcCapacity] || CAPACITY_PRICES['60 kW DC'];
-    const equipment = spec.unitCost * calcUnits;
+  const calculateEstimate = (rows: ChargerConfig[]) => {
+    const validRows = rows.filter((row) => row.units > 0 && CAPACITY_PRICES[row.capacity]);
+    const equipment = validRows.reduce(
+      (sum, row) => sum + CAPACITY_PRICES[row.capacity].unitCost * row.units,
+      0
+    );
+    const acUnits = validRows
+      .filter((row) => !CAPACITY_PRICES[row.capacity].isDc)
+      .reduce((sum, row) => sum + row.units, 0);
+    const dcUnits = validRows
+      .filter((row) => CAPACITY_PRICES[row.capacity].isDc)
+      .reduce((sum, row) => sum + row.units, 0);
     const electricalInfra =
       calcHasTransformer === 'Yes'
-        ? (spec.isDc ? 85000 : 22000) * calcUnits
-        : (spec.isDc ? 290000 : 75000) + (spec.isDc ? 65000 : 18000) * calcUnits;
-    const installation = (spec.isDc ? 45000 : 8500) * calcUnits;
+        ? 22000 * acUnits + 85000 * dcUnits
+        : 290000 + 75000 + 18000 * acUnits + 65000 * dcUnits;
+    const installation = 8500 * acUnits + 45000 * dcUnits;
     const civilWork =
-      (spec.isDc ? 55000 : 12000) * calcUnits + (calcLocation === 'Highway' ? 40000 : 15000);
+      12000 * acUnits + 55000 * dcUnits + (calcLocation === 'Highway' ? 40000 : 15000);
     const wiringCabling =
-      (spec.isDc ? 42000 : 9500) * calcUnits + Math.min(60000, Math.round(calcAreaSqft * 4));
-    const protection = (spec.isDc ? 38000 : 14500) * calcUnits;
+      9500 * acUnits + 42000 * dcUnits + Math.min(60000, Math.round(calcAreaSqft * 4));
+    const protection = 14500 * acUnits + 38000 * dcUnits;
     const transport =
-      (spec.isDc ? 18000 : 3500) * calcUnits + (calcLocation === 'Tier-2 / Town' ? 12000 : 5000);
+      3500 * acUnits + 18000 * dcUnits + (calcLocation === 'Tier-2 / Town' ? 12000 : 5000);
     const subtotal =
-      equipment +
-      electricalInfra +
-      installation +
-      civilWork +
-      wiringCabling +
-      protection +
-      transport;
+      equipment + electricalInfra + installation + civilWork + wiringCabling + protection + transport;
     const gst = Math.round(subtotal * 0.18);
-    const total = subtotal + gst;
     return {
       equipment,
       electricalInfra,
@@ -73,9 +115,13 @@ export const EvStationsPage: React.FC = () => {
       transport,
       subtotal,
       gst,
-      total,
+      total: subtotal + gst,
+      totalUnits: getTotalUnits(validRows),
+      totalPower: getTotalPower(validRows),
     };
-  }, [calcCapacity, calcUnits, calcAreaSqft, calcLocation, calcHasTransformer]);
+  };
+
+  const estimate = calculateEstimate(calcRows);
 
   // Multi-Step Enquiry Form State
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -122,6 +168,9 @@ export const EvStationsPage: React.FC = () => {
     gstNumber: '',
   });
   const [documents, setDocuments] = useState<EnquiryDocument[]>([]);
+  const [formChargerRows, setFormChargerRows] = useState<ChargerConfig[]>([
+    createChargerRow('60 kW DC', 2),
+  ]);
   const [docCategory, setDocCategory] = useState<EnquiryDocument['category']>('Property Photo');
 
   const isCorporateApplicant =
@@ -188,9 +237,12 @@ export const EvStationsPage: React.FC = () => {
     }
     const created = submitEvEnquiry({
       ...form,
+      chargerTypeRequired: getChargerType(formChargerRows),
+      unitsRequired: getTotalUnits(formChargerRows),
+      preferredCapacity: getChargerSummary(formChargerRows),
       gstNumber: form.hasGst === 'Yes' ? form.gstNumber : '',
       documents,
-      estimatedCost: estimate.total,
+      estimatedCost: calculateEstimate(formChargerRows).total,
     });
     setSubmittedEnquiry(created);
     const vp = document.getElementById('monitor-screen-viewport');
@@ -198,18 +250,35 @@ export const EvStationsPage: React.FC = () => {
   };
 
   const applyCalculatorToForm = () => {
+    const rows = calcRows.filter((row) => row.units > 0);
+    setFormChargerRows(rows.map((row) => ({ ...row, id: `${row.id}-form` })));
     setForm((prev) => ({
       ...prev,
-      unitsRequired: calcUnits,
-      preferredCapacity: calcCapacity,
-      chargerTypeRequired: CAPACITY_PRICES[calcCapacity]?.isDc ? 'DC Fast Charger' : 'AC Charger',
+      unitsRequired: getTotalUnits(rows),
+      preferredCapacity: getChargerSummary(rows),
+      chargerTypeRequired: getChargerType(rows),
       availableArea: String(calcAreaSqft),
       estimatedBudget: formatINR(estimate.total),
     }));
     const el = document.getElementById('ev-enquiry-form');
     el?.scrollIntoView({ behavior: 'smooth' });
-    notify('Calculator selection copied into the enquiry form.', 'info');
+    setStep(3);
+    notify('All charger products and quantities copied into the enquiry form.', 'info');
   };
+
+  const updateFormChargerRow = (id: string, patch: Partial<ChargerConfig>) => {
+    setFormChargerRows((prev) => prev.map((row) => (row.id === id ? { ...row, ...patch } : row)));
+  };
+
+  const syncFormChargerSummary = (rows: ChargerConfig[]) => {
+    setForm((prev) => ({
+      ...prev,
+      unitsRequired: getTotalUnits(rows),
+      preferredCapacity: getChargerSummary(rows),
+      chargerTypeRequired: getChargerType(rows),
+    }));
+  };
+
 
   return (
     <div>
@@ -305,78 +374,87 @@ export const EvStationsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Interactive Estimated Investment Calculator (§5.6) */}
+      {/* 3. Multi-product Estimated Investment Calculator */}
       <section id="investment-calculator" className="bg-slate-50 border-b border-slate-200 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">
-              EV Charging Station Estimated Investment Calculator
-            </h2>
+            <h2 className="text-2xl font-bold text-slate-900">EV Charging Station Estimated Investment Calculator</h2>
             <p className="text-sm text-slate-600 mt-1">
-              Configure charger capacity, unit count, and site electrical readiness to view an
-              itemized indicative project budget in INR.
+              Add multiple AC and DC charger models, set the quantity for each capacity, and calculate the combined station investment.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 p-6 rounded-xl bg-white border border-slate-200 space-y-4">
-              <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1.5">
-                  Charger Capacity &amp; Type
-                </label>
-                <select
-                  value={calcCapacity}
-                  onChange={(e) => setCalcCapacity(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-sm font-bold text-slate-900">Charger Products</h3>
+                <button
+                  type="button"
+                  onClick={() => setCalcRows((prev) => [...prev, createChargerRow('7.4 kW AC', 1)])}
+                  className="px-3 py-2 text-xs font-semibold rounded-lg bg-[#0c2c6b] text-white"
                 >
-                  {Object.entries(CAPACITY_PRICES).map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v.label} ({formatINR(v.unitCost)} / unit)
-                    </option>
-                  ))}
-                </select>
+                  + Add Charger
+                </button>
               </div>
 
-              <div>
-                <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                  <span>Number of Charging Units</span>
-                  <span className="font-mono tabular-nums text-[#1543a8]">{calcUnits} Unit(s)</span>
+              {calcRows.map((row, index) => (
+                <div key={row.id} className="p-3 rounded-lg border border-slate-200 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-700">Product {index + 1}</span>
+                    <button
+                      type="button"
+                      disabled={calcRows.length === 1}
+                      onClick={() => setCalcRows((prev) => prev.filter((item) => item.id !== row.id))}
+                      className="text-xs text-rose-600 disabled:opacity-30"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  <label className="text-xs font-semibold text-slate-700 block">Charger type & capacity</label>
+                  <select
+                    value={row.capacity}
+                    onChange={(e) => setCalcRows((prev) => prev.map((item) => item.id === row.id ? { ...item, capacity: e.target.value } : item))}
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                  >
+                    <optgroup label="AC Chargers">
+                      {Object.entries(CAPACITY_PRICES).filter(([, spec]) => !spec.isDc).map(([key, spec]) => (
+                        <option key={key} value={key}>{spec.label} — {formatINR(spec.unitCost)} / unit</option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="DC Fast Chargers">
+                      {Object.entries(CAPACITY_PRICES).filter(([, spec]) => spec.isDc).map(([key, spec]) => (
+                        <option key={key} value={key}>{spec.label} — {formatINR(spec.unitCost)} / unit</option>
+                      ))}
+                    </optgroup>
+                  </select>
+                  <div className="flex items-center justify-between gap-3">
+                    <label className="text-xs font-semibold text-slate-700">Number of units</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={row.units}
+                      onChange={(e) => setCalcRows((prev) => prev.map((item) => item.id === row.id ? { ...item, units: Math.max(1, Math.min(100, Number(e.target.value) || 1)) } : item))}
+                      className="w-24 px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono"
+                    />
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    Product equipment total: <strong>{formatINR(CAPACITY_PRICES[row.capacity].unitCost * row.units)}</strong>
+                  </p>
                 </div>
-                <input
-                  type="range"
-                  min={1}
-                  max={10}
-                  value={calcUnits}
-                  onChange={(e) => setCalcUnits(Number(e.target.value))}
-                  className="w-full accent-[#1543a8]"
-                />
-              </div>
+              ))}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
-                    Available Area (Sq. Ft.)
-                  </label>
-                  <input
-                    type="number"
-                    min={200}
-                    step={100}
-                    value={calcAreaSqft}
-                    onChange={(e) => setCalcAreaSqft(Math.max(200, Number(e.target.value)))}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono"
-                  />
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Available Area (Sq. Ft.)</label>
+                  <input type="number" min={200} step={100} value={calcAreaSqft}
+                    onChange={(e) => setCalcAreaSqft(Math.max(200, Number(e.target.value) || 200))}
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
-                    Installation Location
-                  </label>
-                  <select
-                    value={calcLocation}
-                    onChange={(e) =>
-                      setCalcLocation(e.target.value as 'Highway' | 'Metro / Urban' | 'Tier-2 / Town')
-                    }
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
-                  >
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">Installation Location</label>
+                  <select value={calcLocation} onChange={(e) => setCalcLocation(e.target.value as typeof calcLocation)}
+                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
                     <option value="Highway">Highway Corridor</option>
                     <option value="Metro / Urban">Metro / Urban Hub</option>
                     <option value="Tier-2 / Town">Tier-2 / Town</option>
@@ -385,47 +463,39 @@ export const EvStationsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1.5">
-                  Existing 3-Phase / Transformer Infrastructure Available?
-                </label>
+                <label className="text-xs font-semibold text-slate-700 block mb-1.5">Existing 3-Phase / Transformer Infrastructure Available?</label>
                 <div className="grid grid-cols-2 gap-2">
                   {(['Yes', 'No'] as const).map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => setCalcHasTransformer(opt)}
-                      className={`py-2 text-xs font-semibold rounded-lg border cursor-pointer ${
-                        calcHasTransformer === opt
-                          ? 'bg-[#f0f7ff] border-[#1543a8] text-[#0c2c6b]'
-                          : 'bg-white border-slate-200 text-slate-600'
-                      }`}
-                    >
+                    <button key={opt} type="button" onClick={() => setCalcHasTransformer(opt)}
+                      className={`py-2 text-xs font-semibold rounded-lg border ${calcHasTransformer === opt ? 'bg-[#f0f7ff] border-[#1543a8] text-[#0c2c6b]' : 'bg-white border-slate-200 text-slate-600'}`}>
                       {opt === 'Yes' ? 'Yes, Existing Supply' : 'No, New Sanction Needed'}
                     </button>
                   ))}
                 </div>
               </div>
-
-              <button
-                type="button"
-                onClick={applyCalculatorToForm}
-                className="w-full py-2.5 text-xs font-semibold bg-[#0c2c6b] text-white rounded-lg hover:bg-[#1543a8] transition-colors cursor-pointer"
-              >
-                Use This Configuration in Enquiry Form
+              <button type="button" onClick={applyCalculatorToForm}
+                className="w-full py-2.5 text-xs font-semibold bg-[#0c2c6b] text-white rounded-lg hover:bg-[#1543a8]">
+                Use All Products in Enquiry Form
               </button>
             </div>
 
             <div className="lg:col-span-7 p-6 rounded-xl bg-white border border-slate-200 space-y-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b border-slate-200">
-                <div>
-                  <p className="text-xs font-medium text-slate-500">Indicative Project Investment</p>
-                  <p className="text-3xl font-bold text-slate-900 font-mono tabular-nums mt-0.5">
-                    {formatINR(estimate.total)}
-                  </p>
-                </div>
-                <p className="text-xs font-mono text-slate-500">
-                  {calcUnits} × {calcCapacity} · {calcLocation}
+              <div className="pb-4 border-b border-slate-200">
+                <p className="text-xs font-medium text-slate-500">Combined Indicative Project Investment</p>
+                <p className="text-3xl font-bold text-slate-900 font-mono tabular-nums mt-1">{formatINR(estimate.total)}</p>
+                <p className="text-xs text-slate-500 mt-2">
+                  {estimate.totalUnits} total units · {estimate.totalPower.toFixed(1)} kW total installed capacity · {calcLocation}
                 </p>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold text-slate-800">Selected Product Summary</h3>
+                {calcRows.map((row) => (
+                  <div key={row.id} className="flex justify-between gap-3 text-xs border-b border-slate-100 pb-2">
+                    <span className="text-slate-600">{row.capacity} × {row.units}</span>
+                    <strong className="font-mono">{formatINR(CAPACITY_PRICES[row.capacity].unitCost * row.units)}</strong>
+                  </div>
+                ))}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs">
@@ -439,24 +509,14 @@ export const EvStationsPage: React.FC = () => {
                   ['7. Freight & Transportation', estimate.transport],
                   ['8. Applicable GST (18%)', estimate.gst],
                 ].map(([label, val]) => (
-                  <div
-                    key={label as string}
-                    className="flex justify-between py-1.5 border-b border-slate-100"
-                  >
+                  <div key={label as string} className="flex justify-between gap-2 py-1.5 border-b border-slate-100">
                     <span className="text-slate-600">{label}</span>
-                    <span className="font-mono tabular-nums font-semibold text-slate-900">
-                      {formatINR(val as number)}
-                    </span>
+                    <span className="font-mono tabular-nums font-semibold text-slate-900">{formatINR(val as number)}</span>
                   </div>
                 ))}
               </div>
-
-              <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-900">
-                <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
-                <p>
-                  Displayed investment is indicative and subject to site inspection, equipment
-                  selection, electrical requirements and final commercial approval.
-                </p>
+              <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                Displayed investment is indicative. Final pricing depends on site inspection, sanctioned electrical load, cable distance, selected equipment and commercial approval.
               </div>
             </div>
           </div>
@@ -499,7 +559,7 @@ export const EvStationsPage: React.FC = () => {
               <div>
                 <span className="text-slate-500 block">Property &amp; Requirement</span>
                 <span className="font-semibold text-slate-900">
-                  {submittedEnquiry.unitsRequired} × {submittedEnquiry.preferredCapacity} · {submittedEnquiry.propertyType}
+                  {submittedEnquiry.preferredCapacity} · {submittedEnquiry.unitsRequired} total units · {submittedEnquiry.propertyType}
                 </span>
               </div>
               <div>
@@ -940,165 +1000,154 @@ export const EvStationsPage: React.FC = () => {
               {step === 3 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <h3 className="text-base font-bold text-slate-900">
-                      EV Charging Station &amp; Electrical Requirements
-                    </h3>
+                    <h3 className="text-base font-bold text-slate-900">EV Charging Station & Electrical Requirements</h3>
+                    <p className="text-xs text-slate-600 mt-1">
+                      Select one or more AC and DC charger capacities. Add a separate product row for every capacity and enter its required quantity.
+                    </p>
                   </div>
+
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Type of Charging Station
-                    </label>
-                    <select
-                      value={form.chargerTypeRequired}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          chargerTypeRequired: e.target
-                            .value as EvStationEnquiry['chargerTypeRequired'],
-                        })
-                      }
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
-                    >
-                      <option value="AC Charger">AC Charger</option>
-                      <option value="DC Fast Charger">DC Fast Charger</option>
-                      <option value="Both AC and DC">Both AC and DC</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Intended Usage
-                    </label>
-                    <select
-                      value={form.intendedUsage}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          intendedUsage: e.target.value as EvStationEnquiry['intendedUsage'],
-                        })
-                      }
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
-                    >
-                      {[
-                        'Public Charging',
-                        'Commercial Charging',
-                        'Private Charging',
-                        'Fleet Charging',
-                        'Highway Charging',
-                      ].map((u) => (
-                        <option key={u} value={u}>
-                          {u}
-                        </option>
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Intended Usage</label>
+                    <select value={form.intendedUsage}
+                      onChange={(e) => setForm({ ...form, intendedUsage: e.target.value as EvStationEnquiry['intendedUsage'] })}
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                      {['Public Charging', 'Commercial Charging', 'Private Charging', 'Fleet Charging', 'Highway Charging'].map((u) => (
+                        <option key={u} value={u}>{u}</option>
                       ))}
                     </select>
                   </div>
+
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Number of Charging Units
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={50}
-                      value={form.unitsRequired}
-                      onChange={(e) => setForm({ ...form, unitsRequired: Number(e.target.value) })}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Preferred Charger Capacity
-                    </label>
-                    <input
-                      type="text"
-                      value={form.preferredCapacity}
-                      onChange={(e) => setForm({ ...form, preferredCapacity: e.target.value })}
-                      placeholder="e.g. 60 kW DC + 22 kW AC"
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Parking Slots Available
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      value={form.parkingSlots}
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Parking Slots Available</label>
+                    <input type="number" min={1} value={form.parkingSlots}
                       onChange={(e) => setForm({ ...form, parkingSlots: Number(e.target.value) })}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono"
-                    />
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono" />
                   </div>
+
+                  <div className="sm:col-span-2 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900">Charger Units & Power</h4>
+                        <p className="text-xs text-slate-500">AC and DC capacities can be mixed in the same station.</p>
+                      </div>
+                      <button type="button"
+                        onClick={() => {
+                          const updated = [...formChargerRows, createChargerRow('7.4 kW AC', 1)];
+                          setFormChargerRows(updated);
+                          syncFormChargerSummary(updated);
+                        }}
+                        className="px-3 py-2 text-xs font-semibold rounded-lg bg-[#0c2c6b] text-white">
+                        + Add Charger Product
+                      </button>
+                    </div>
+
+                    {formChargerRows.map((row, index) => (
+                      <div key={row.id} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div className="sm:col-span-1 text-xs font-bold text-slate-600">#{index + 1}</div>
+                        <div className="sm:col-span-7">
+                          <label className="text-xs font-semibold text-slate-700 block mb-1">Charger Type & Capacity</label>
+                          <select value={row.capacity}
+                            onChange={(e) => {
+                              const updated = formChargerRows.map((item) => item.id === row.id ? { ...item, capacity: e.target.value } : item);
+                              setFormChargerRows(updated);
+                              syncFormChargerSummary(updated);
+                            }}
+                            className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <optgroup label="AC Chargers">
+                              {Object.entries(CAPACITY_PRICES).filter(([, spec]) => !spec.isDc).map(([key, spec]) => (
+                                <option key={key} value={key}>{spec.label}</option>
+                              ))}
+                            </optgroup>
+                            <optgroup label="DC Fast Chargers">
+                              {Object.entries(CAPACITY_PRICES).filter(([, spec]) => spec.isDc).map(([key, spec]) => (
+                                <option key={key} value={key}>{spec.label}</option>
+                              ))}
+                            </optgroup>
+                          </select>
+                          <p className="text-[11px] text-slate-500 mt-1">
+                            {CAPACITY_PRICES[row.capacity].isDc ? 'DC Fast Charger' : 'AC Charger'} · {row.capacity}
+                          </p>
+                        </div>
+                        <div className="sm:col-span-3">
+                          <label className="text-xs font-semibold text-slate-700 block mb-1">Number of Units</label>
+                          <input type="number" min={1} max={100} value={row.units}
+                            onChange={(e) => {
+                              const updated = formChargerRows.map((item) => item.id === row.id ? { ...item, units: Math.max(1, Math.min(100, Number(e.target.value) || 1)) } : item);
+                              setFormChargerRows(updated);
+                              syncFormChargerSummary(updated);
+                            }}
+                            className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono" />
+                        </div>
+                        <div className="sm:col-span-1">
+                          <button type="button" disabled={formChargerRows.length === 1}
+                            onClick={() => {
+                              const updated = formChargerRows.filter((item) => item.id !== row.id);
+                              setFormChargerRows(updated);
+                              syncFormChargerSummary(updated);
+                            }}
+                            className="w-full py-2 text-xs font-semibold text-rose-600 border border-rose-200 rounded-lg disabled:opacity-30">
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                      <div className="p-3 rounded-lg bg-white border border-slate-200">
+                        <p className="text-[11px] text-slate-500">Charger Type</p>
+                        <p className="text-sm font-bold text-slate-900">{getChargerType(formChargerRows)}</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-white border border-slate-200">
+                        <p className="text-[11px] text-slate-500">Total Units</p>
+                        <p className="text-sm font-bold text-slate-900">{getTotalUnits(formChargerRows)}</p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-white border border-slate-200">
+                        <p className="text-[11px] text-slate-500">Total Installed Power</p>
+                        <p className="text-sm font-bold text-slate-900">{getTotalPower(formChargerRows).toFixed(1)} kW</p>
+                      </div>
+                    </div>
+                    <div className="text-xs text-slate-600">
+                      <strong>Selected configuration:</strong> {getChargerSummary(formChargerRows)}
+                    </div>
+                  </div>
+
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Three-Phase Connection Available?
-                    </label>
-                    <select
-                      value={form.threePhaseAvailable}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          threePhaseAvailable: e.target
-                            .value as EvStationEnquiry['threePhaseAvailable'],
-                        })
-                      }
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
-                    >
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Three-Phase Connection Available?</label>
+                    <select value={form.threePhaseAvailable}
+                      onChange={(e) => setForm({ ...form, threePhaseAvailable: e.target.value as EvStationEnquiry['threePhaseAvailable'] })}
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
                       <option value="Yes">Yes</option>
                       <option value="No">No</option>
                       <option value="Unknown">Unknown</option>
                     </select>
                   </div>
+
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Available Electrical Connection / Power (kW / kVA)
-                    </label>
-                    <input
-                      type="text"
-                      value={form.availablePowerCapacity}
-                      onChange={(e) =>
-                        setForm({ ...form, availablePowerCapacity: e.target.value })
-                      }
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Available Electrical Connection / Power (kW / kVA)</label>
+                    <input type="text" value={form.availablePowerCapacity}
+                      onChange={(e) => setForm({ ...form, availablePowerCapacity: e.target.value })}
                       placeholder="e.g. 100 kVA Transformer"
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
-                    />
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Expected Installation Date</label>
+                    <input type="date" value={form.expectedInstallationDate}
+                      onChange={(e) => setForm({ ...form, expectedInstallationDate: e.target.value })}
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Expected Installation Date
-                    </label>
-                    <input
-                      type="date"
-                      value={form.expectedInstallationDate}
-                      onChange={(e) =>
-                        setForm({ ...form, expectedInstallationDate: e.target.value })
-                      }
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono"
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Estimated Budget
-                    </label>
-                    <input
-                      type="text"
-                      value={form.estimatedBudget}
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Estimated Budget</label>
+                    <input type="text" value={form.estimatedBudget}
                       onChange={(e) => setForm({ ...form, estimatedBudget: e.target.value })}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
-                    />
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Additional Requirements
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={form.additionalRequirements}
-                      onChange={(e) =>
-                        setForm({ ...form, additionalRequirements: e.target.value })
-                      }
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">Additional Requirements</label>
+                    <textarea rows={3} value={form.additionalRequirements}
+                      onChange={(e) => setForm({ ...form, additionalRequirements: e.target.value })}
                       placeholder="Solar canopy, fleet billing RFID, signage, or lease NOC support..."
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
-                    />
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
                   </div>
                 </div>
               )}
