@@ -43,10 +43,7 @@ export const ContactPage: React.FC = () => {
           <div className="rounded-2xl bg-[#0a1d42] text-white p-7 space-y-5 shadow-[0_20px_40px_-20px_rgba(10,29,66,0.45)]">
             <h2 className="text-base font-bold tracking-tight">FutureFusion Marketing HQ</h2>
             <div className="space-y-4 text-sm text-slate-200">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
-                <span className="leading-relaxed">{cms.officeAddress}</span>
-              </div>
+             
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-sky-400 shrink-0" />
                 <span className="font-mono text-white">{cms.contactPhone}</span>

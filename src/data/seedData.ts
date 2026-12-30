@@ -1653,10 +1653,10 @@ export const SEED_CMS: WebsiteContent = {
   aboutHeadline: 'Built for Indian Grid Conditions and Commercial Reliability',
   aboutText:
     'FutureFusion Marketing delivers end-to-end EV charging hardware, electrical protection systems, and turnkey EV charging station deployments for homeowners, commercial properties, petrol pumps, hotels, and highway corridors across India.',
-  contactPhone: '+91 98400 72410',
-  contactWhatsapp: '+91 98400 72410',
-  contactEmail: 'support@futurefusionmarketing.com',
-  officeAddress: 'No. 24, Anna Salai Industrial Corridor, Guindy, Chennai, Tamil Nadu 600032',
+  contactPhone: '+91 95005 53499',
+  contactWhatsapp: '+91 95005 53499',
+  contactEmail: 'futurefusiongroups@gmail.com',
+ 
   businessHours: 'Mon – Sat · 9:00 AM to 7:00 PM IST',
   gstin: '33AAECF8421K1Z9',
   faqs: [

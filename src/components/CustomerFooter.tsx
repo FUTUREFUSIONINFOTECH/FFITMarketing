@@ -65,7 +65,7 @@ export const CustomerFooter: React.FC = () => {
             Powering the Future of Electric Mobility. Certified AC &amp; DC EV charging equipment,
             installation switchgear, and commercial EV station partnerships across India.
           </p>
-          <p className="text-xs font-mono text-sky-200/80">GSTIN: {cms.gstin}</p>
+        
         </div>
 
         <div>
@@ -170,10 +170,9 @@ export const CustomerFooter: React.FC = () => {
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
-            Corporate Office
+            Contact
           </h3>
           <div className="space-y-2.5 text-sm text-slate-300/90">
-            <p className="leading-relaxed">{cms.officeAddress}</p>
             <p className="font-mono text-xs text-white">{cms.contactPhone}</p>
             <p className="text-xs text-sky-200">{cms.contactEmail}</p>
             <p className="text-xs text-slate-400">{cms.businessHours}</p>
