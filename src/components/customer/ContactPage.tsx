@@ -41,7 +41,7 @@ export const ContactPage: React.FC = () => {
         <div className="lg:col-span-5 space-y-6">
           {/* Dark Navy Corporate HQ Card */}
           <div className="rounded-2xl bg-[#0a1d42] text-white p-7 space-y-5 shadow-[0_20px_40px_-20px_rgba(10,29,66,0.45)]">
-            <h2 className="text-base font-bold tracking-tight">FutureFusion Marketing HQ</h2>
+            <h2 className="text-base font-bold tracking-tight">FutureFusion Marketing</h2>
             <div className="space-y-4 text-sm text-slate-200">
              
               <div className="flex items-center gap-3">

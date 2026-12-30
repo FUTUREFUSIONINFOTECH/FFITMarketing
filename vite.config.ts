@@ -9,25 +9,21 @@ import { defineConfig } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
+
   return {
-    // Serve from root path in AI Studio
-    base: '/FFITMarketing/',
+    base: isGitHubPages ? '/FFITMarketing/' : '/',
 
     plugins: [
       react(),
       tailwindcss(),
 
-      // Copies unbundled src/assets into dist
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
 
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-
+        closeBundle() {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
@@ -42,7 +38,6 @@ export default defineConfig(() => {
       },
     ],
 
-    // Pre-bundle React dependencies
     optimizeDeps: {
       include: [
         'react',
@@ -62,11 +57,8 @@ export default defineConfig(() => {
     server: {
       host: '0.0.0.0',
       port: 3000,
-      allowedHosts: true as const,
-
-      // Preserve AI Studio HMR settings
+      allowedHosts: true,
       hmr: process.env.DISABLE_HMR !== 'true',
-
       watch:
         process.env.DISABLE_HMR === 'true'
           ? null

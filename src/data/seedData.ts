@@ -1659,7 +1659,6 @@ export const SEED_CMS: WebsiteContent = {
   contactEmail: 'futurefusiongroups@gmail.com',
   officeAddress: '',
   businessHours: 'Mon – Sat · 9:00 AM to 7:00 PM IST',
-  gstin: '33AAECF8421K1Z9',
   faqs: [
     {
       id: 'faq-1',
