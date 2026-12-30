@@ -145,6 +145,18 @@ export const CustomerFooter: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
+                  setCustomerView('careers');
+                  scrollTop();
+                }}
+                className="hover:text-emerald-300 transition-colors cursor-pointer"
+              >
+                Careers &amp; Marketing Vacancies
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => {
                   setCustomerView('contact');
                   scrollTop();
                 }}

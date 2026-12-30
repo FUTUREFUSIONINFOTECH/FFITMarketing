@@ -12,6 +12,7 @@ import { CheckoutPage } from './components/customer/CheckoutPage';
 import { OrderConfirmationPage } from './components/customer/OrderConfirmationPage';
 import { EvStationsPage } from './components/customer/EvStationsPage';
 import { AccountPage } from './components/customer/AccountPage';
+import { CareersPage } from './components/customer/CareersPage';
 import { ContactPage } from './components/customer/ContactPage';
 import { AdminLayout } from './components/admin/AdminLayout';
 
@@ -39,6 +40,7 @@ const AppShell: React.FC = () => {
               {customerView === 'order-confirmation' && <OrderConfirmationPage />}
               {customerView === 'ev-stations' && <EvStationsPage />}
               {customerView === 'account' && <AccountPage />}
+              {customerView === 'careers' && <CareersPage />}
               {customerView === 'contact' && <ContactPage />}
             </main>
             <CustomerFooter />

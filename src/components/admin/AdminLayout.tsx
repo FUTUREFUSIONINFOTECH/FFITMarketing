@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BarChart3,
   Boxes,
+  Briefcase,
   CreditCard,
   FileSpreadsheet,
   FolderTree,
@@ -24,6 +25,7 @@ import { AdminProducts } from './AdminProducts';
 import { AdminInventory } from './AdminInventory';
 import { AdminOrdersPayments } from './AdminOrdersPayments';
 import { AdminEnquiries } from './AdminEnquiries';
+import { AdminCareers } from './AdminCareers';
 import { AdminSecondaryModules } from './AdminSecondaryModules';
 
 interface NavGroup {
@@ -37,6 +39,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { view: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
       { view: 'enquiries', label: 'EV Station Enquiries', icon: <Zap className="w-4 h-4" /> },
+      { view: 'careers', label: 'Careers & Resumes', icon: <Briefcase className="w-4 h-4" /> },
     ],
   },
   {
@@ -84,6 +87,7 @@ export const AdminLayout: React.FC = () => {
     currentAdmin,
     switchAdminRole,
     enquiries,
+    careerApplications,
     orders,
     products,
     resetDemoData,
@@ -91,6 +95,7 @@ export const AdminLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const newEnqCount = enquiries.filter((e) => e.status === 'New').length;
+  const newCareersCount = careerApplications.filter((a) => a.status === 'New').length;
   const lowStockCount = products.filter((p) => p.stock <= p.minStockLevel).length;
   const placedOrdersCount = orders.filter((o) => o.orderStatus === 'Order Placed').length;
 
@@ -129,6 +134,7 @@ export const AdminLayout: React.FC = () => {
               const active = adminView === item.view;
               let countHint: number | null = null;
               if (item.view === 'enquiries' && newEnqCount > 0) countHint = newEnqCount;
+              if (item.view === 'careers' && newCareersCount > 0) countHint = newCareersCount;
               if (item.view === 'orders' && placedOrdersCount > 0) countHint = placedOrdersCount;
               if (item.view === 'inventory' && lowStockCount > 0) countHint = lowStockCount;
 
@@ -296,6 +302,7 @@ export const AdminLayout: React.FC = () => {
           {adminView === 'orders' && <AdminOrdersPayments mode="orders" />}
           {adminView === 'payments' && <AdminOrdersPayments mode="payments" />}
           {adminView === 'enquiries' && <AdminEnquiries />}
+          {adminView === 'careers' && <AdminCareers />}
           {adminView === 'customers' && <AdminSecondaryModules mode="customers" />}
           {adminView === 'reports' && <AdminSecondaryModules mode="reports" />}
           {adminView === 'cms' && <AdminSecondaryModules mode="cms" />}

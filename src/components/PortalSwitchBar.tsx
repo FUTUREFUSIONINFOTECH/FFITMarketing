@@ -11,12 +11,15 @@ export const PortalSwitchBar: React.FC = () => {
     currentAdmin,
     orders,
     enquiries,
+    careerApplications,
   } = useStore();
 
   const newEnquiriesCount = enquiries.filter((e) => e.status === 'New').length;
+  const newCareersCount = careerApplications.filter((a) => a.status === 'New').length;
   const pendingOrdersCount = orders.filter(
     (o) => o.orderStatus === 'Order Placed' || o.orderStatus === 'Processing'
   ).length;
+  const totalAdminAlertCount = newEnquiriesCount + newCareersCount + pendingOrdersCount;
 
   return (
     <div className="no-print ff-brand-bar text-white border-b border-white/10 text-xs shrink-0 sticky top-0 z-50">
@@ -68,9 +71,9 @@ export const PortalSwitchBar: React.FC = () => {
             >
               <ShieldCheck className="w-3 h-3 shrink-0" />
               <span>Admin Website</span>
-              {(newEnquiriesCount > 0 || pendingOrdersCount > 0) && (
+              {totalAdminAlertCount > 0 && (
                 <span className="font-mono tabular-nums text-[10px] opacity-90">
-                  ({newEnquiriesCount + pendingOrdersCount})
+                  ({totalAdminAlertCount})
                 </span>
               )}
             </button>

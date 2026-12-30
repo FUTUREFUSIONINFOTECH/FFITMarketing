@@ -6,6 +6,7 @@ import {
   CustomerAccount,
   EvStationEnquiry,
   InventoryTransaction,
+  JobVacancy,
   Order,
   Product,
   WebsiteContent,
@@ -1656,7 +1657,7 @@ export const SEED_CMS: WebsiteContent = {
   contactPhone: '+91 95005 53499',
   contactWhatsapp: '+91 95005 53499',
   contactEmail: 'futurefusiongroups@gmail.com',
- 
+  officeAddress: '',
   businessHours: 'Mon – Sat · 9:00 AM to 7:00 PM IST',
   gstin: '33AAECF8421K1Z9',
   faqs: [
@@ -1799,3 +1800,78 @@ export const ALL_ENQUIRY_STATUSES = [
   'Rejected',
   'Closed',
 ] as const;
+
+export const CAREERS_HR_EMAIL = 'futurefusiongroups@gmail.com';
+
+export const SEED_JOB_VACANCIES: JobVacancy[] = [
+  {
+    id: 'job-mkt-exec',
+    title: 'Marketing Executive (EV Products)',
+    department: 'Marketing',
+    location: 'Chennai / Madurai, Tamil Nadu',
+    employmentType: 'Full-Time',
+    experienceRequired: '1 – 3 Years',
+    summary:
+      'Drive local B2B/B2C campaigns, dealer outreach, EV showroom promotions, and lead generation for AC/DC EV chargers across Tamil Nadu.',
+    active: true,
+    postedDate: '2026-12-20',
+  },
+  {
+    id: 'job-dig-mkt',
+    title: 'Digital Marketing Specialist',
+    department: 'Marketing',
+    location: 'Chennai / Hybrid',
+    employmentType: 'Full-Time',
+    experienceRequired: '2 – 4 Years',
+    summary:
+      'Manage performance ads, SEO, social media growth, and e-commerce funnel optimization for FutureFusion EV charging hardware.',
+    active: true,
+    postedDate: '2026-12-22',
+  },
+  {
+    id: 'job-bdm-ev',
+    title: 'Territory Sales & Marketing Manager',
+    department: 'Sales & BD',
+    location: 'Bengaluru / Hyderabad / Coimbatore',
+    employmentType: 'Field Role',
+    experienceRequired: '3 – 6 Years',
+    summary:
+      'Partner with highway plazas, petrol pumps, hotels, and commercial property owners to onboard turnkey EV charging station projects.',
+    active: true,
+    postedDate: '2026-12-24',
+  },
+  {
+    id: 'job-field-assoc',
+    title: 'Field Marketing Associate',
+    department: 'Marketing',
+    location: 'Pan-South India',
+    employmentType: 'Field Role',
+    experienceRequired: 'Fresher – 2 Years',
+    summary:
+      'Conduct product demos, apartment association EV awareness drives, and retail partner visits to expand our charging network reach.',
+    active: true,
+    postedDate: '2026-12-27',
+  },
+  {
+    id: 'job-tech-eng',
+    title: 'EV Charger Installation & Service Engineer',
+    department: 'Technical',
+    location: 'Chennai / Bengaluru',
+    employmentType: 'Full-Time',
+    experienceRequired: '1 – 4 Years',
+    summary:
+      'Handle site electrical feasibility checks, AC/DC charger commissioning, switchgear wiring, and on-site maintenance support.',
+    active: true,
+    postedDate: '2026-12-18',
+  },
+];
+
+export const ALL_CAREER_STATUSES = [
+  'New',
+  'Under Review',
+  'Shortlisted',
+  'Interview Scheduled',
+  'Hired',
+  'Rejected',
+] as const;
+

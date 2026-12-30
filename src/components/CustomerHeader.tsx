@@ -15,6 +15,7 @@ export const CustomerHeader: React.FC = () => {
     { label: 'Products', view: 'products', resetCat: true },
     { label: 'EV Stations', view: 'ev-stations' },
     { label: 'My Account', view: 'account' },
+    { label: 'Careers', view: 'careers' },
     { label: 'Contact', view: 'contact' },
   ];
 

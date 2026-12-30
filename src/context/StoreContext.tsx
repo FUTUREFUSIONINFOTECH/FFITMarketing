@@ -4,6 +4,9 @@ import {
   AdminUser,
   AppPortal,
   AuditLog,
+  CareerApplication,
+  CareerApplicationStatus,
+  CareerEmailStatus,
   CartItem,
   Category,
   Coupon,
@@ -14,6 +17,7 @@ import {
   EnquiryStatus,
   EvStationEnquiry,
   InventoryTransaction,
+  JobVacancy,
   Order,
   OrderItemSnapshot,
   OrderStatus,
@@ -33,6 +37,7 @@ import {
   SEED_CUSTOMERS,
   SEED_ENQUIRIES,
   SEED_INVENTORY_TXNS,
+  SEED_JOB_VACANCIES,
   SEED_ORDERS,
   SEED_PRODUCTS,
 } from '../data/seedData';
@@ -46,6 +51,8 @@ interface PersistedState {
   orders: Order[];
   enquiries: EvStationEnquiry[];
   productEnquiries: ProductEnquiry[];
+  jobVacancies: JobVacancy[];
+  careerApplications: CareerApplication[];
   inventoryTxns: InventoryTransaction[];
   coupons: Coupon[];
   cms: WebsiteContent;
@@ -62,6 +69,8 @@ const DEFAULT_STATE: PersistedState = {
   orders: SEED_ORDERS,
   enquiries: SEED_ENQUIRIES,
   productEnquiries: [],
+  jobVacancies: SEED_JOB_VACANCIES,
+  careerApplications: [],
   inventoryTxns: SEED_INVENTORY_TXNS,
   coupons: SEED_COUPONS,
   cms: SEED_CMS,
@@ -82,6 +91,8 @@ function loadInitialState(): PersistedState {
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      jobVacancies: Array.isArray(parsed.jobVacancies) ? parsed.jobVacancies : SEED_JOB_VACANCIES,
+      careerApplications: Array.isArray(parsed.careerApplications) ? parsed.careerApplications : [],
     };
   } catch {
     return DEFAULT_STATE;
@@ -119,6 +130,8 @@ interface StoreContextValue {
   orders: Order[];
   enquiries: EvStationEnquiry[];
   productEnquiries: ProductEnquiry[];
+  jobVacancies: JobVacancy[];
+  careerApplications: CareerApplication[];
   inventoryTxns: InventoryTransaction[];
   coupons: Coupon[];
   cms: WebsiteContent;
@@ -162,6 +175,18 @@ interface StoreContextValue {
     data: Omit<EvStationEnquiry, 'id' | 'submittedDate' | 'assignedStaff' | 'status' | 'followUps'>
   ) => EvStationEnquiry;
   submitProductOrContactEnquiry: (data: Omit<ProductEnquiry, 'id' | 'date'>) => void;
+  submitCareerApplication: (app: CareerApplication) => void;
+  updateCareerApplication: (
+    id: string,
+    updates: {
+      status?: CareerApplicationStatus;
+      adminNotes?: string;
+      emailStatus?: CareerEmailStatus;
+    }
+  ) => void;
+  deleteCareerApplication: (id: string) => void;
+  saveJobVacancy: (vacancy: JobVacancy, isNew: boolean) => void;
+  deleteJobVacancy: (vacancyId: string) => void;
 
   // Admin Actions
   switchAdminRole: (adminId: string) => void;
@@ -216,7 +241,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // Ignore storage quota errors in sandboxed iframes
+      try {
+        const lightState: PersistedState = {
+          ...state,
+          careerApplications: state.careerApplications.map((app) => ({
+            ...app,
+            resume: { ...app.resume, base64Data: '' },
+          })),
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lightState));
+      } catch {
+        // Ignore storage quota errors in sandboxed iframes
+      }
     }
   }, [state]);
 
@@ -751,6 +787,77 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     notify('Enquiry received. Our team will respond within 1 business day.');
   };
 
+  const submitCareerApplication = (app: CareerApplication) => {
+    setState((prev) => ({
+      ...prev,
+      careerApplications: [app, ...prev.careerApplications],
+      auditLogs: appendAudit(
+        prev,
+        'Careers',
+        'New Application Received',
+        `${app.id} — ${app.fullName} applied for ${app.designation}.`
+      ),
+    }));
+  };
+
+  const updateCareerApplication = (
+    id: string,
+    updates: {
+      status?: CareerApplicationStatus;
+      adminNotes?: string;
+      emailStatus?: CareerEmailStatus;
+    }
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      careerApplications: prev.careerApplications.map((a) =>
+        a.id === id ? { ...a, ...updates } : a
+      ),
+      auditLogs: appendAudit(
+        prev,
+        'Careers',
+        'Updated Application',
+        `${id}${updates.status ? ` → ${updates.status}` : ''}${
+          updates.emailStatus ? ` (email: ${updates.emailStatus})` : ''
+        }`
+      ),
+    }));
+  };
+
+  const deleteCareerApplication = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      careerApplications: prev.careerApplications.filter((a) => a.id !== id),
+      auditLogs: appendAudit(prev, 'Careers', 'Deleted Application', `Removed ${id}.`),
+    }));
+    notify(`Application ${id} removed.`, 'info');
+  };
+
+  const saveJobVacancy = (vacancy: JobVacancy, isNew: boolean) => {
+    setState((prev) => ({
+      ...prev,
+      jobVacancies: isNew
+        ? [vacancy, ...prev.jobVacancies]
+        : prev.jobVacancies.map((v) => (v.id === vacancy.id ? vacancy : v)),
+      auditLogs: appendAudit(
+        prev,
+        'Careers',
+        isNew ? 'Posted Vacancy' : 'Updated Vacancy',
+        `${vacancy.title} (${vacancy.department}) — ${vacancy.active ? 'Active' : 'Closed'}`
+      ),
+    }));
+    notify(isNew ? `Vacancy "${vacancy.title}" published.` : `Vacancy "${vacancy.title}" updated.`);
+  };
+
+  const deleteJobVacancy = (vacancyId: string) => {
+    setState((prev) => ({
+      ...prev,
+      jobVacancies: prev.jobVacancies.filter((v) => v.id !== vacancyId),
+      auditLogs: appendAudit(prev, 'Careers', 'Deleted Vacancy', `Removed vacancy ${vacancyId}.`),
+    }));
+    notify('Job vacancy removed.', 'info');
+  };
+
   // Admin Actions
   const switchAdminRole = (adminId: string) => {
     setState((prev) => ({ ...prev, currentAdminId: adminId }));
@@ -1094,6 +1201,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         orders: state.orders,
         enquiries: state.enquiries,
         productEnquiries: state.productEnquiries,
+        jobVacancies: state.jobVacancies,
+        careerApplications: state.careerApplications,
         inventoryTxns: state.inventoryTxns,
         coupons: state.coupons,
         cms: state.cms,
@@ -1122,6 +1231,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         submitProductReview,
         submitEvEnquiry,
         submitProductOrContactEnquiry,
+        submitCareerApplication,
+        updateCareerApplication,
+        deleteCareerApplication,
+        saveJobVacancy,
+        deleteJobVacancy,
         switchAdminRole,
         saveProduct,
         deleteProduct,

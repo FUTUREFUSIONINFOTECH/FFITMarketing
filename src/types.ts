@@ -9,6 +9,7 @@ export type CustomerView =
   | 'order-confirmation'
   | 'ev-stations'
   | 'account'
+  | 'careers'
   | 'contact';
 
 export type AdminView =
@@ -19,6 +20,7 @@ export type AdminView =
   | 'orders'
   | 'payments'
   | 'enquiries'
+  | 'careers'
   | 'customers'
   | 'reports'
   | 'cms';
@@ -413,3 +415,53 @@ export interface Coupon {
   minOrderAmount: number;
   active: boolean;
 }
+
+export type JobDepartment = 'Marketing' | 'Sales & BD' | 'Technical' | 'Operations';
+
+export interface JobVacancy {
+  id: string;
+  title: string;
+  department: JobDepartment;
+  location: string;
+  employmentType: 'Full-Time' | 'Part-Time' | 'Field Role' | 'Contract' | 'Internship';
+  experienceRequired: string;
+  summary: string;
+  active: boolean;
+  postedDate: string;
+}
+
+export interface CareerResumeAttachment {
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  base64Data: string;
+}
+
+export type CareerApplicationStatus =
+  | 'New'
+  | 'Under Review'
+  | 'Shortlisted'
+  | 'Interview Scheduled'
+  | 'Hired'
+  | 'Rejected';
+
+export type CareerEmailStatus = 'sent' | 'pending_smtp' | 'failed';
+
+export interface CareerApplication {
+  id: string;
+  submittedDate: string;
+  fullName: string;
+  email: string;
+  contactNumber: string;
+  designation: string;
+  currentDesignation?: string;
+  experience: string;
+  location: string;
+  message?: string;
+  resume: CareerResumeAttachment;
+  status: CareerApplicationStatus;
+  emailStatus: CareerEmailStatus;
+  emailRecipient: string;
+  adminNotes?: string;
+}
+
