@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename);
 export default defineConfig(() => {
   return {
     // Serve from root path in AI Studio
-    base: '/',
+    base: '/FFITMarketing/',
 
     plugins: [
       react(),
