@@ -245,8 +245,7 @@ export const EvStationsPage: React.FC = () => {
       estimatedCost: calculateEstimate(formChargerRows).total,
     });
     setSubmittedEnquiry(created);
-    const vp = document.getElementById('monitor-screen-viewport');
-    vp?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const applyCalculatorToForm = () => {
@@ -576,8 +575,7 @@ export const EvStationsPage: React.FC = () => {
                 onClick={() => {
                   setPortal('admin');
                   setAdminView('enquiries');
-                  const vp = document.getElementById('monitor-screen-viewport');
-                  vp?.scrollTo({ top: 0, behavior: 'smooth' });
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="px-4 py-2 text-xs font-semibold ff-brand-gradient text-white rounded-lg hover:opacity-95 cursor-pointer"
               >

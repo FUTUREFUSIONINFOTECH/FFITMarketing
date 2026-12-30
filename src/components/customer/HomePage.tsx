@@ -36,8 +36,7 @@ export const HomePage: React.FC = () => {
   };
 
   const scrollTop = () => {
-    const vp = document.getElementById('monitor-screen-viewport');
-    vp?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

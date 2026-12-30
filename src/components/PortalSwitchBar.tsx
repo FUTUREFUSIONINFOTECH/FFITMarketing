@@ -81,8 +81,7 @@ export const PortalSwitchBar: React.FC = () => {
               type="button"
               onClick={() => {
                 setCustomerView('account');
-                const vp = document.getElementById('monitor-screen-viewport');
-                vp?.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >

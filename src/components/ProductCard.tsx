@@ -21,8 +21,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     e.stopPropagation();
     if (addToCart(product.id, 1)) {
       setCustomerView('checkout');
-      const vp = document.getElementById('monitor-screen-viewport');
-      vp?.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 

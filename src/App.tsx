@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { StoreProvider, useStore } from './context/StoreContext';
-import { MonitorFrame } from './components/MonitorFrame';
 import { PortalSwitchBar } from './components/PortalSwitchBar';
 import { CustomerHeader } from './components/CustomerHeader';
 import { CustomerFooter } from './components/CustomerFooter';
@@ -17,11 +16,15 @@ import { ContactPage } from './components/customer/ContactPage';
 import { AdminLayout } from './components/admin/AdminLayout';
 
 const AppShell: React.FC = () => {
-  const { portal, customerView, toasts, dismissToast } = useStore();
+  const { portal, customerView, adminView, toasts, dismissToast } = useStore();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [portal, customerView, adminView]);
 
   return (
-    <MonitorFrame>
-      <div className="min-h-full flex flex-col bg-white text-slate-900">
+    <>
+      <div className="min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
         <PortalSwitchBar />
 
         {portal === 'customer' ? (
@@ -75,7 +78,7 @@ const AppShell: React.FC = () => {
           ))}
         </div>
       )}
-    </MonitorFrame>
+    </>
   );
 };
 

@@ -200,7 +200,7 @@ export const AdminLayout: React.FC = () => {
   return (
     <div className="flex-1 min-h-0 bg-[#f3f6fa] flex">
       {/* Desktop Dark Navy Sidebar */}
-      <aside className="hidden lg:block w-[252px] bg-[#091a3a] shrink-0 sticky top-10 self-start h-[calc(100%-2.5rem)] border-r border-slate-200/40">
+      <aside className="hidden lg:block w-[252px] bg-[#091a3a] shrink-0 sticky top-10 self-start h-[calc(100vh-2.5rem)] border-r border-slate-200/40">
         {renderSidebarContent()}
       </aside>
 

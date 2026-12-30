@@ -11,8 +11,8 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages repository path
-    base: '/FFITMarketing/',
+    // Serve from root path in AI Studio
+    base: '/',
 
     plugins: [
       react(),
@@ -62,6 +62,7 @@ export default defineConfig(() => {
     server: {
       host: '0.0.0.0',
       port: 3000,
+      allowedHosts: true as const,
 
       // Preserve AI Studio HMR settings
       hmr: process.env.DISABLE_HMR !== 'true',
