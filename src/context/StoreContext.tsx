@@ -44,6 +44,10 @@ import {
 
 const STORAGE_KEY = 'ffm_platform_state_v4';
 
+// Increase this value whenever the default CMS content in seedData.ts changes.
+const CMS_SEED_VERSION_KEY = 'ffm_cms_seed_version';
+const CMS_SEED_VERSION = '2026-12-30-1';
+
 interface PersistedState {
   categories: Category[];
   products: Product[];
@@ -82,19 +86,98 @@ const DEFAULT_STATE: PersistedState = {
 
 function loadInitialState(): PersistedState {
   try {
+    // Remove obsolete storage versions from earlier app releases.
     localStorage.removeItem('ffm_platform_state_v1');
     localStorage.removeItem('ffm_platform_state_v2');
     localStorage.removeItem('ffm_platform_state_v3');
+
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
+
+    // First visit: use the current seed data.
+    if (!raw) {
+      localStorage.setItem(CMS_SEED_VERSION_KEY, CMS_SEED_VERSION);
+      return DEFAULT_STATE;
+    }
+
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
-    return {
+    const savedCmsVersion = localStorage.getItem(CMS_SEED_VERSION_KEY);
+
+    // When the developer changes the CMS seed version, refresh CMS only.
+    // All other saved demo data (customers, orders, products, enquiries, etc.)
+    // remains untouched.
+    const shouldRefreshCms = savedCmsVersion !== CMS_SEED_VERSION;
+
+    const nextState: PersistedState = {
       ...DEFAULT_STATE,
       ...parsed,
-      jobVacancies: Array.isArray(parsed.jobVacancies) ? parsed.jobVacancies : SEED_JOB_VACANCIES,
-      careerApplications: Array.isArray(parsed.careerApplications) ? parsed.careerApplications : [],
+
+      categories: Array.isArray(parsed.categories)
+        ? parsed.categories
+        : SEED_CATEGORIES,
+
+      products: Array.isArray(parsed.products)
+        ? parsed.products
+        : SEED_PRODUCTS,
+
+      customers: Array.isArray(parsed.customers)
+        ? parsed.customers
+        : SEED_CUSTOMERS,
+
+      orders: Array.isArray(parsed.orders)
+        ? parsed.orders
+        : SEED_ORDERS,
+
+      enquiries: Array.isArray(parsed.enquiries)
+        ? parsed.enquiries
+        : SEED_ENQUIRIES,
+
+      productEnquiries: Array.isArray(parsed.productEnquiries)
+        ? parsed.productEnquiries
+        : [],
+
+      jobVacancies: Array.isArray(parsed.jobVacancies)
+        ? parsed.jobVacancies
+        : SEED_JOB_VACANCIES,
+
+      careerApplications: Array.isArray(parsed.careerApplications)
+        ? parsed.careerApplications
+        : [],
+
+      inventoryTxns: Array.isArray(parsed.inventoryTxns)
+        ? parsed.inventoryTxns
+        : SEED_INVENTORY_TXNS,
+
+      coupons: Array.isArray(parsed.coupons)
+        ? parsed.coupons
+        : SEED_COUPONS,
+
+      cms: shouldRefreshCms
+        ? SEED_CMS
+        : (parsed.cms || SEED_CMS),
+
+      auditLogs: Array.isArray(parsed.auditLogs)
+        ? parsed.auditLogs
+        : SEED_AUDIT_LOGS,
+
+      cart: Array.isArray(parsed.cart)
+        ? parsed.cart
+        : DEFAULT_STATE.cart,
+
+      currentCustomerId:
+        parsed.currentCustomerId !== undefined
+          ? parsed.currentCustomerId
+          : DEFAULT_STATE.currentCustomerId,
+
+      currentAdminId:
+        parsed.currentAdminId || DEFAULT_STATE.currentAdminId,
     };
-  } catch {
+
+    // Mark this CMS seed version as applied.
+    localStorage.setItem(CMS_SEED_VERSION_KEY, CMS_SEED_VERSION);
+
+    return nextState;
+  } catch (error) {
+    console.error('Failed to load saved website state:', error);
     return DEFAULT_STATE;
   }
 }
@@ -1173,6 +1256,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const resetDemoData = () => {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(CMS_SEED_VERSION_KEY, CMS_SEED_VERSION);
     setState(DEFAULT_STATE);
     notify('Demo data reset to clean initial state.', 'info');
   };
