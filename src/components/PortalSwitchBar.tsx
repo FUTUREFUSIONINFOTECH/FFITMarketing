@@ -28,7 +28,7 @@ export const PortalSwitchBar: React.FC = () => {
           <Globe className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
           <span className="font-mono text-[11px] text-white/95 truncate">
             {portal === 'customer'
-              ? 'www.futurefusionmarketing.com'
+              ? 'https://futurefusioninfotech.com/'
               : 'admin.futurefusionmarketing.com'}
           </span>
           <span aria-hidden="true" className="text-white/25">|</span>
